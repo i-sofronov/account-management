@@ -1,29 +1,25 @@
 <script setup lang="ts">
 import PlusIcon from "@/core/components/icons/PlusIcon.vue";
 import QuestionIcon from "@/core/components/icons/QuestionIcon.vue";
-import AppInput from "@/core/components/AppInput.vue";
-import FormGroup from "@/core/components/AppFormGroup.vue";
-import AppSelect from "@/core/components/AppSelect.vue";
-import TrashIcon from "@/core/components/icons/TrashIcon.vue";
-import {reactive, ref} from "vue";
-import PasswordInput from "@/modules/accounts/components/PasswordInput.vue";
+import AccountTable from "@/modules/accounts/components/AccountTable.vue";
+import {useAccountsStore} from "@/modules/accounts/stores/useAccountsStore";
 
-const accounts = ref([
-  {
-    id: 1,
-    marks: 'MMM; LLL; TTTTT;',
-    type: 'local',
-    login: 'Test login',
-    password: 'qwert12345',
-  },
-  {
-    id: 2,
-    marks: '325; PPP; MTL;',
-    type: 'ldap',
-    login: 'Login test',
+const accountsStore = useAccountsStore()
+
+const {
+  addAccount: addAccountToStore
+} = accountsStore
+
+function addAccount(){
+  const account = {
+    marks: [],
+    login: '',
     password: null,
-  },
-])
+    type: 'local',
+  }
+
+  addAccountToStore(account)
+}
 
 </script>
 
@@ -36,7 +32,7 @@ const accounts = ref([
             <h3 class="accounts__title">
               Учетные записи
             </h3>
-            <a href="#" class="accounts__add">
+            <a href="#" class="accounts__add" @click.prevent="addAccount">
               <PlusIcon></PlusIcon>
             </a>
           </div>
@@ -51,87 +47,7 @@ const accounts = ref([
         </div>
 
         <div class="accounts__body">
-          <div class="accounts__table table-accounts">
-            <div class="table-accounts__head">
-              <div class="table-accounts__row">
-                <div class="table-accounts__cell">
-                  Метки
-                </div>
-                <div class="table-accounts__cell">
-                  Тип записи
-                </div>
-                <div class="table-accounts__cell">
-                  Логин
-                </div>
-                <div class="table-accounts__cell">
-                  Пароль
-                </div>
-              </div>
-            </div>
-            <div class="table-accounts__body">
-              <div
-                  v-for="account in accounts"
-                  v-bind:key="account.id"
-                  :class="['table-accounts__row', (account.type !== 'local' ? '--no-password' : '')]"
-              >
-                <div class="table-accounts__cell">
-                  <FormGroup>
-                    <AppInput
-                        v-bind:value="account.marks"
-                        :id="'mark-input-' + account.id"
-                    ></AppInput>
-                  </FormGroup>
-                </div>
-                <div class="table-accounts__cell">
-                  <FormGroup>
-                    <AppSelect
-                        v-model="account.type"
-                        :value="account.type"
-                        :selectID="'type-select-' + account.id"
-                        :optionsList="[
-                            {
-                              value: 'local',
-                              name: 'Локальная'
-                            },
-                            {
-                              value: 'ldap',
-                              name: 'LDAP'
-                            },
-                        ]"
-                    ></AppSelect>
-                  </FormGroup>
-                </div>
-                <div class="table-accounts__cell">
-                  <FormGroup>
-                    <AppInput
-                        v-bind:value="account.login"
-                        :id="'name-input' + account.id"
-                    ></AppInput>
-                  </FormGroup>
-                </div>
-                <div
-                    v-if="account.type === 'local'"
-                    class="table-accounts__cell">
-                  <FormGroup>
-                    <PasswordInput
-                        :id="'password-input-' + account.id"
-                        :value="account.password ?? ''"
-                    ></PasswordInput>
-<!--                    <AppInput-->
-<!--                        v-bind:value="account.password ?? ''"-->
-<!--                        :id="'password-input-' + account.id"-->
-<!--                        type="password"-->
-<!--                    ></AppInput>-->
-                  </FormGroup>
-                </div>
-                <div class="table-accounts__cell">
-                  <a href="#">
-                    <TrashIcon></TrashIcon>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <AccountTable></AccountTable>
         </div>
       </div>
     </div>
@@ -181,41 +97,7 @@ const accounts = ref([
       border-radius: 3px;
       background-color: #EEF4FA;
       align-items: center;
-    }
-  }
-
-  .table-accounts{
-    display: flex;
-    flex-direction: column;
-
-    &__head{
-      margin-bottom: 17px;
-
-      .table-accounts__cell{
-        opacity: .67;
-      }
-    }
-
-    &__row{
-      display: grid;
-      align-items: center;
-      grid-template-columns: 1fr 1fr 1fr 1fr 24px;
-
-      &.--no-password{
-        grid-template-columns: 1fr 1fr 2fr 24px;
-      }
-
-      &:not(:last-child){
-        margin-bottom: 11px;
-      }
-    }
-
-    &__cell{
-      font-size: 13px;
-
-      &:not(:last-child){
-        margin-right: 11px;
-      }
+      width: fit-content;
     }
   }
 </style>

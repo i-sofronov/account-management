@@ -87,9 +87,10 @@ function getSelectedTitle(){
 function selectItem(item){
   selectedItem.value = item
   emit('update:modelValue', selectedItem.value?.value)
+  emit('change', selectedItem.value?.value)
 }
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'change'])
 </script>
 
 <style scoped lang="scss">
@@ -103,11 +104,11 @@ const emit = defineEmits(['update:modelValue'])
   cursor: pointer;
 
   &:hover{
-    border-color:#544F4F;
+    border: 1px solid rgba(24,24,24,1);
   }
 
   &.active{
-    border-color:var(#151515);
+    border-color:#151515;
 
     svg{
       transform: rotate(180deg);
@@ -165,7 +166,7 @@ const emit = defineEmits(['update:modelValue'])
     font-size: inherit;
     font-weight: inherit;
     color:var(--text);
-    border:1px solid rgba(0,0,0,.2);
+    border:1px solid rgba(24,24,24,.2);
     border-radius: 8px;
     transition:all .1s linear;
     cursor:pointer;

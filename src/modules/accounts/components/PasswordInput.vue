@@ -9,7 +9,8 @@ const props = defineProps({
   classList: { type: Array as PropType<string[]>, required: false, default: [] as string[] },
   id: { type: String, required: true },
   disabled: { type: Boolean, required: false, default: false },
-  value: { type: String, required: true }
+  value: { type: String, required: true },
+  maxlength: { type: Number, default: false }
 })
 
 const currentInputType = ref('password');
@@ -39,6 +40,7 @@ function updateValue(event:Event){
         :placeholder="placeholder"
         :class="classList"
         :disabled="disabled"
+        :maxlength="maxlength ? maxlength : ''"
     ></app-input>
     <closed-eye-icon
         v-show="!isEyeOpened"

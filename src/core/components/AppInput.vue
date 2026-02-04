@@ -16,7 +16,7 @@ const inputClassString = computed(() => {
 </script>
 
 <template>
-  <textarea
+  <input
       v-on:input="$emit('input', $event)"
       v-on:change="$emit('change', $event)"
       v-on:focusout="$emit('focusout', $event)"
@@ -28,7 +28,6 @@ const inputClassString = computed(() => {
       :class="['input', inputClassString]"
       :disabled="disabled"
   >
-  </textarea>
 </template>
 
 <style scoped lang="scss">
@@ -39,7 +38,14 @@ const inputClassString = computed(() => {
   padding: 10px 11px;
   border-radius: 8px;
   outline: none;
-  resize: none;
-  height: 38.95px;
+  transition: all .1s linear;
+
+  &:hover{
+    border: 1px solid rgba(24,24,24,1);
+  }
+
+  &.--error{
+    border-color:red;
+  }
 }
 </style>
