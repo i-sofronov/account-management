@@ -2,9 +2,8 @@
   <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
-      :width="size"
-      :height="size"
-      :viewBox="viewBox"
+      :style="{width: size, height: size}"
+      :viewBox="`0 0 24 24`"
       :class="['trash-icon', className]"
       v-bind="$attrs"
   >
@@ -27,12 +26,11 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  size: 15,
+  size: 25,
   color: '#151515',
   stroke: 'none',
   strokeWidth: 1.5,
   className: '',
-  viewBox: '0 0 15 15'
 })
 </script>
 

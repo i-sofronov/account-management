@@ -1,9 +1,8 @@
 <template>
   <svg
       xmlns="http://www.w3.org/2000/svg"
-      :width="size"
-      :height="size"
-      :viewBox="viewBox"
+      :style="{width: size, height: size}"
+      :viewBox="`0 0 24 24`"
       :fill="color"
       :stroke="stroke"
       :stroke-width="strokeWidth"
@@ -16,7 +15,7 @@
 
 <script setup lang="ts">
 interface Props {
-  size?: number | string
+  size?: number
   color?: string
   stroke?: string
   strokeWidth?: number
@@ -25,20 +24,16 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  size: 15,
+  size: 25,
   color: '#151515',
   stroke: 'none',
   strokeWidth: 0,
   className: '',
-  viewBox: '0 0 15 15'
 })
 </script>
 
 <style scoped>
 .plus-icon {
-  display: inline-block;
-  vertical-align: middle;
-  flex-shrink: 0;
   transition: all 0.2s ease;
 }
 </style>

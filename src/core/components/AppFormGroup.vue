@@ -15,7 +15,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
   <div class="form-group">
-    <label for="country">{{ label }}</label>
+    <label v-if="label">{{ label }}</label>
     <slot></slot>
     <span v-if="error" class="error">{{ error }}</span>
   </div>
@@ -23,6 +23,8 @@ withDefaults(defineProps<Props>(), {
 
 <style scoped lang="scss">
   .form-group{
+    position: relative;
+
     label{
       font-size: inherit;
 
@@ -36,6 +38,10 @@ withDefaults(defineProps<Props>(), {
       color: #cf0f0f;
 
       margin-top: 7px;
+    }
+
+    &:has(.select.active){
+      z-index: 25;
     }
   }
 </style>
